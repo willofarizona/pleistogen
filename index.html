@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleistoGen — Ice Age Megafauna Genomics &amp; Future Wildlife Parks</title>
+<meta name="description" content="PleistoGen is bringing Ice Age megafauna back to life — patenting our genetic engineering process while publishing the science, with the goal of opening Ice Age wildlife parks in the U.S. and globally.">
+<meta name="theme-color" content="#07090C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PleistoGen — Ice Age Megafauna Genomics &amp; Future Wildlife Parks">
+<meta property="og:description" content="Bringing Ice Age megafauna back to life — comparative genomics, precision CRISPR validation, and future wildlife parks in the U.S. and globally.">
+<meta property="og:image" content="assets/smilodon-living.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090C'/%3E%3Cpath d='M10 5c0 7 12 7 12 11s-12 4-12 11M22 5c0 7-12 7-12 11s12 4 12 11' stroke='%23E3A94B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/smilodon-skeleton.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/smilodon-living.webp" type="image/webp">
+<style>
+:root{
+  --bg:#07090C;
+  --bg2:#0B0E13;
+  --surface:#0D1016;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.15);
+  --text:#EDEAE3;
+  --muted:#9A9CA3;
+  --amber:#E3A94B;
+  --amber2:#F6CF86;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font-family:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Navigation */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:15px 28px;background:linear-gradient(to bottom,rgba(7,9,12,.92),rgba(7,9,12,.55) 70%,rgba(7,9,12,0));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:.02em;text-decoration:none;font-size:15.5px;color:var(--text)}
+.brand svg{width:23px;height:23px;flex-shrink:0}
+.nav nav{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
+.nav nav a{text-decoration:none;transition:color .2s}
+.nav nav a:hover{color:var(--text)}
+.nav .cta{border:1px solid rgba(227,169,75,.45);color:var(--amber2);padding:7px 15px;border-radius:999px;transition:background .2s,border-color .2s}
+.nav .cta:hover{background:rgba(227,169,75,.12);border-color:var(--amber2);color:var(--amber2)}
+
+/* Hero & Multi-Species Interactive Showcase */
+.track{position:relative;height:255vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:74px 0 18px}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 52%,rgba(227,169,75,.07),transparent 70%);pointer-events:none}
+.hero-copy{position:relative;z-index:3;text-align:center;padding:0 20px;flex-shrink:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.eyebrow::before,.eyebrow::after{content:"";width:24px;height:1px;background:rgba(227,169,75,.5)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,74px);line-height:1.0;letter-spacing:-.018em;margin:0 0 10px}
+.lede{max-width:740px;margin:0 auto;color:#B9BBC1;font-size:clamp(13.5px,1.2vw,16.5px);line-height:1.5}
+
+/* Species Switcher Tabs */
+.tabs-wrap{position:relative;z-index:4;display:flex;justify-content:center;padding:12px 16px 0;flex-shrink:0}
+.species-tabs{display:inline-flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(13,16,22,.88);border:1px solid var(--line);max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.species-tabs::-webkit-scrollbar{display:none}
+.sp-tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
+.sp-tab:hover{color:var(--text)}
+.sp-tab.active{background:rgba(227,169,75,.14);border-color:rgba(227,169,75,.48);color:var(--amber2)}
+.sp-tab:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* Visual Stage */
+.visual{position:relative;z-index:2;width:min(1040px,95vw);max-height:50vh;margin:4px auto;aspect-ratio:16/9;flex:1 1 auto;min-height:180px;cursor:ew-resize;touch-action:pan-y}
+.visual .frame{position:absolute;inset:0;transition:opacity .22s ease}
+.visual.switching .frame{opacity:.2}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.living{--p:0;clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0);-webkit-clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  -webkit-mask-image:linear-gradient(to right,#000 calc(var(--p) * 100% - 3%),transparent calc(var(--p) * 100% + 1%));
+  mask-image:linear-gradient(to right,#000 calc(var(--p) * 100% - 3%),transparent calc(var(--p) * 100% + 1%))}
+.scan{position:absolute;top:5%;bottom:5%;left:calc(var(--p) * 100%);width:2px;transform:translateX(-1px);background:linear-gradient(to bottom,transparent,var(--amber2) 18%,#FFF1D2 50%,var(--amber2) 82%,transparent);box-shadow:0 0 14px 3px rgba(227,169,75,.75),0 0 48px 10px rgba(227,169,75,.28);opacity:0;transition:opacity .25s;pointer-events:none}
+.scan.on{opacity:1}
+.scan::after{content:"";position:absolute;top:0;bottom:0;left:-60px;width:60px;background:linear-gradient(to right,transparent,rgba(227,169,75,.11))}
+
+/* Species Readout + Scrub Controls */
+.controls{position:relative;z-index:3;width:min(900px,92vw);margin:0 auto;text-align:center;flex-shrink:0}
+.meta-bar{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;font-size:13px;color:#C9CBD1;margin:0 0 8px}
+.meta-bar .sci{font-family:var(--serif);font-style:italic;font-size:15.5px;color:var(--amber2)}
+.meta-bar .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25)}
+.meta-bar .era{color:var(--muted)}
+.meta-bar .focus{color:#B9BBC1}
+.captions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#5F626A;margin-bottom:6px}
+.captions span{transition:color .3s;white-space:nowrap}
+.captions span:first-child{text-align:left}
+.captions span:last-child{text-align:right}
+.captions span.active{color:var(--amber2)}
+.scrub{display:flex;align-items:center;gap:14px;width:min(640px,100%);margin:0 auto}
+.scrub label{flex:1;display:block}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;cursor:ew-resize;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--amber) calc(var(--p) * 100%),rgba(255,255,255,.12) calc(var(--p) * 100%))}
+input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--amber) calc(var(--p) * 100%),rgba(255,255,255,.12) calc(var(--p) * 100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#0B0E13;border:2px solid var(--amber2);margin-top:-8px;box-shadow:0 0 0 4px rgba(227,169,75,.15),0 0 16px rgba(227,169,75,.5)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:#0B0E13;border:2px solid var(--amber2);box-shadow:0 0 0 4px rgba(227,169,75,.15),0 0 16px rgba(227,169,75,.5)}
+input[type=range]:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}
+.hint{margin:4px 0 0;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:transform .2s,background .2s,border-color .2s,color .2s}
+.btn.primary{background:var(--amber);color:#14100A}
+.btn.primary:hover{background:var(--amber2)}
+.btn.ghost{background:transparent;border:1px solid var(--line-strong);color:var(--text)}
+.btn.ghost:hover{border-color:rgba(227,169,75,.5);color:var(--amber2)}
+.btn.sm{padding:8px 14px;font-size:13px}
+
+/* Content Sections */
+section.block{padding:104px 0;border-top:1px solid var(--line);position:relative}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.012em;margin:0 0 18px}
+.intro{max-width:740px;color:#B9BBC1;font-size:17px;margin:0 0 46px}
+
+/* Species Program Grid (5 species: 3 top / 2 bottom centered or clean responsive grid) */
+.species-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.sp-card{grid-column:span 2;background:linear-gradient(180deg,#0E1218,#0A0C10);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.sp-card:nth-child(4){grid-column:1 / span 3}
+.sp-card:nth-child(5){grid-column:4 / span 3}
+.sp-card:hover{border-color:rgba(227,169,75,.38);transform:translateY(-3px)}
+.sp-thumb{position:relative;aspect-ratio:16/9;background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden}
+.sp-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.sp-card:hover .sp-thumb img{transform:scale(1.03)}
+.sp-badge{position:absolute;top:12px;left:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(7,9,12,.82);border:1px solid rgba(227,169,75,.35);color:var(--amber2);backdrop-filter:blur(4px)}
+.sp-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.sp-body h3{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.18;margin:0 0 4px}
+.sp-latin{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:15.5px;margin:0 0 12px}
+.sp-body p{margin:0 0 18px;color:var(--muted);font-size:15px;flex:1}
+.sp-body em{color:#D5D7DC}
+.sp-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.sp-link{font-size:13.5px;color:var(--amber2);text-decoration:none;border-bottom:1px solid rgba(227,169,75,.4);padding-bottom:1px;transition:border-color .2s}
+.sp-link:hover{border-color:var(--amber2)}
+
+/* 3-Column Pillars & 4-Column Pipeline */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,#0D1016,#0A0C10);border:1px solid var(--line);border-radius:16px;padding:28px 24px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(227,169,75,.35);transform:translateY(-3px)}
+.card .num{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:20px;display:block;margin-bottom:12px}
+.card h3{font-family:var(--serif);font-weight:500;font-size:23px;line-height:1.2;margin:0 0 10px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card em{color:#D0D2D8}
+
+.vision-banner{margin-top:28px;border:1px solid rgba(227,169,75,.24);border-radius:16px;padding:26px 28px;background:radial-gradient(ellipse at top right,rgba(227,169,75,.09),transparent 60%),#0B0E13;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.principle{border-left:2px solid var(--amber);padding-left:20px;color:#D8D6CF;font-family:var(--serif);font-size:22px;line-height:1.38;margin:0;max-width:740px}
+
+/* Milestones Timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:1px;background:linear-gradient(to bottom,var(--amber),rgba(227,169,75,.12))}
+.timeline li{position:relative;padding:0 0 36px 48px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:5px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--amber);box-shadow:0 0 12px rgba(227,169,75,.45)}
+.timeline .status{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:4px}
+.timeline h3{font-family:var(--serif);font-weight:500;font-size:25px;margin:0 0 6px}
+.timeline p{margin:0;color:var(--muted);max-width:720px;font-size:15.5px}
+.timeline a{color:var(--amber2);text-decoration:none;border-bottom:1px solid rgba(227,169,75,.4)}
+
+/* Contact Split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-card{border:1px solid var(--line);border-radius:18px;padding:32px;background:radial-gradient(ellipse at top right,rgba(227,169,75,.08),transparent 60%),#0B0E13}
+.contact-card .name{font-family:var(--serif);font-size:30px;margin:0}
+.contact-card .role{color:var(--muted);margin:2px 0 22px}
+.contact-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15px}
+.contact-card dt{color:#6E717A}
+.contact-card dd{margin:0}
+.contact-card a{color:var(--amber2);text-decoration:none;border-bottom:1px solid rgba(227,169,75,.35)}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:#6E717A;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:1020px){
+  .cards.four{grid-template-columns:repeat(2,1fr)}
+  .species-grid{grid-template-columns:repeat(2,1fr)}
+  .sp-card,.sp-card:nth-child(4),.sp-card:nth-child(5){grid-column:span 1}
+}
+@media (max-width:860px){
+  .cards{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:32px}
+  .nav nav a:not(.cta){display:none}
+  section.block{padding:80px 0}
+}
+@media (max-width:640px){
+  .nav{padding:12px 16px}
+  .track{height:230vh}
+  .stage{padding:66px 0 14px}
+  .visual{width:100vw;max-height:40vh;min-height:160px}
+  .lede{font-size:13.5px}
+  .sp-tab{padding:6px 11px;font-size:12px}
+  .meta-bar{font-size:12px;gap:4px 10px}
+  .meta-bar .focus{display:none}
+  .captions{font-size:9.5px;letter-spacing:.04em}
+  .captions span{white-space:normal}
+  .species-grid,.cards.four{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.sp-card,.sp-thumb img{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M10 4c0 8 12 8 12 12s-12 4-12 12M22 4c0 8-12 8-12 12s12 4 12 12" stroke="#E3A94B" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M12.5 9h7M11 16h10M12.5 23h7" stroke="#E3A94B" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    PleistoGen
+  </a>
+  <nav aria-label="Primary">
+    <a href="#species">Species</a>
+    <a href="#parks">Parks Vision</a>
+    <a href="#pipeline">Science &amp; IP</a>
+    <a href="#milestones">Milestones</a>
+    <a class="cta" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="track" id="reconstruct" aria-label="Multi-species Pleistocene reconstruction showcase">
+  <div class="stage">
+    <div class="hero-copy">
+      <p class="eyebrow">Pleistocene Genomics &amp; Wildlife Parks</p>
+      <h1>PleistoGen</h1>
+      <p class="lede">Bringing Ice Age megafauna back to life — patenting our genetic engineering process while publishing our scientific research, with the goal of opening Ice Age wildlife parks in the U.S. and globally.</p>
+      <div class="tabs-wrap">
+        <div class="species-tabs" role="tablist" aria-label="Select Pleistocene species">
+          <button class="sp-tab active" role="tab" aria-selected="true" data-species="smilodon">Smilodon</button>
+          <button class="sp-tab" role="tab" aria-selected="false" data-species="cavelion">Cave Lion</button>
+          <button class="sp-tab" role="tab" aria-selected="false" data-species="shortfacedbear">Short-Faced Bear</button>
+          <button class="sp-tab" role="tab" aria-selected="false" data-species="irishelk">Irish Elk</button>
+          <button class="sp-tab" role="tab" aria-selected="false" data-species="groundsloth">Giant Ground Sloth</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual" id="visual" style="--p:0">
+      <picture class="frame">
+        <source id="skel-webp" srcset="assets/smilodon-skeleton.webp" type="image/webp">
+        <img id="skel-jpg" src="assets/smilodon-skeleton.jpg" alt="Articulated Smilodon fatalis fossil skeleton in studio side profile" width="1280" height="720" fetchpriority="high">
+      </picture>
+      <picture class="frame living" id="living" style="--p:0">
+        <source id="liv-webp" srcset="assets/smilodon-living.webp" type="image/webp">
+        <img id="liv-jpg" src="assets/smilodon-living.jpg" alt="Living Smilodon fatalis reconstructed directly over its skeleton" width="1280" height="720" fetchpriority="high">
+      </picture>
+      <div class="scan" id="scan" aria-hidden="true"></div>
+    </div>
+
+    <div class="controls">
+      <div class="meta-bar" aria-live="polite">
+        <span class="sci" id="meta-sci">Smilodon fatalis</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="era" id="meta-era">Late Pleistocene · Americas</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="focus" id="meta-focus">Flagship felid coat, cranial &amp; musculoskeletal genomics</span>
+      </div>
+      <div class="captions" aria-hidden="true">
+        <span class="active">01 · Ancient Genomes</span>
+        <span>02 · Precision Edits</span>
+        <span>03 · Living Megafauna</span>
+      </div>
+      <div class="scrub">
+        <label for="scrub">
+          <span class="sr">Scrub reconstruction progress from fossil skeleton to living animal</span>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-valuetext="0% reconstructed">
+        </label>
+      </div>
+      <p class="hint">Scroll, drag across the animal, or move the slider · Switch species above</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="species">
+  <div class="wrap">
+    <p class="kicker">Species Programs</p>
+    <h2>Five icons of the Pleistocene</h2>
+    <p class="intro">PleistoGen is building a multi-species comparative genomics and genetic engineering platform spanning five flagship Ice Age megafauna lineages — identifying the trait-defining genetic variants that separate extinct Pleistocene giants from their closest living relatives.</p>
+
+    <div class="species-grid">
+      <article class="sp-card">
+        <div class="sp-thumb">
+          <picture>
+            <source srcset="assets/smilodon-living.webp" type="image/webp">
+            <img src="assets/smilodon-living.jpg" alt="Smilodon fatalis living reconstruction" width="1280" height="720" loading="lazy">
+          </picture>
+          <span class="sp-badge">Flagship Program</span>
+        </div>
+        <div class="sp-body">
+          <h3>Project Sabretooth</h3>
+          <p class="sp-latin">Smilodon fatalis</p>
+          <p>Our lead big-cat program comparing ancient machairodont genomes against modern felids to characterize specialized dental architecture, forelimb musculoskeletal power, and Pleistocene coat traits.</p>
+          <div class="sp-actions">
+            <button class="btn ghost sm" type="button" data-select-species="smilodon">Inspect Showcase</button>
+            <a class="sp-link" href="https://projectsabretooth.com/" target="_blank" rel="noopener noreferrer">projectsabretooth.com</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="sp-card">
+        <div class="sp-thumb">
+          <picture>
+            <source srcset="assets/cavelion-living.webp" type="image/webp">
+            <img src="assets/cavelion-living.jpg" alt="Panthera spelaea Steppe Cave Lion living reconstruction" width="1280" height="720" loading="lazy">
+          </picture>
+          <span class="sp-badge">Pantherine Felid</span>
+        </div>
+        <div class="sp-body">
+          <h3>Steppe Cave Lion</h3>
+          <p class="sp-latin">Panthera spelaea</p>
+          <p>High-resolution comparative analysis of Eurasian steppe cave lion genomes targeting pale winter coat biology and pigmentation pathways including <em>CORIN</em>, cold adaptation, and pantherine body size.</p>
+          <div class="sp-actions">
+            <button class="btn ghost sm" type="button" data-select-species="cavelion">Inspect Showcase</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sp-card">
+        <div class="sp-thumb">
+          <picture>
+            <source srcset="assets/shortfacedbear-living.webp" type="image/webp">
+            <img src="assets/shortfacedbear-living.jpg" alt="Arctodus simus Giant Short-Faced Bear living reconstruction" width="1280" height="720" loading="lazy">
+          </picture>
+          <span class="sp-badge">Megafaunal Ursid</span>
+        </div>
+        <div class="sp-body">
+          <h3>Giant Short-Faced Bear</h3>
+          <p class="sp-latin">Arctodus simus</p>
+          <p>Comparative ursid genomics investigating extreme limb elongation, short broad craniofacial morphology, skeletal mass scaling, and cold-climate metabolic adaptations across Ice Age North America.</p>
+          <div class="sp-actions">
+            <button class="btn ghost sm" type="button" data-select-species="shortfacedbear">Inspect Showcase</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sp-card">
+        <div class="sp-thumb">
+          <picture>
+            <source srcset="assets/irishelk-living.webp" type="image/webp">
+            <img src="assets/irishelk-living.jpg" alt="Megaloceros giganteus Irish Elk living reconstruction" width="1280" height="720" loading="lazy">
+          </picture>
+          <span class="sp-badge">Giant Cervid</span>
+        </div>
+        <div class="sp-body">
+          <h3>Irish Elk</h3>
+          <p class="sp-latin">Megaloceros giganteus</p>
+          <p>Studying the genetic basis of the largest antlers ever evolved — focusing on rapid seasonal bone regeneration, wide palmate antler morphogenesis, and tall thoracic shoulder musculature.</p>
+          <div class="sp-actions">
+            <button class="btn ghost sm" type="button" data-select-species="irishelk">Inspect Showcase</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="sp-card">
+        <div class="sp-thumb">
+          <picture>
+            <source srcset="assets/groundsloth-living.webp" type="image/webp">
+            <img src="assets/groundsloth-living.jpg" alt="Megatherium americanum Giant Ground Sloth living reconstruction" width="1280" height="720" loading="lazy">
+          </picture>
+          <span class="sp-badge">Pleistocene Xenarthran</span>
+        </div>
+        <div class="sp-body">
+          <h3>Giant Ground Sloth</h3>
+          <p class="sp-latin">Megatherium americanum</p>
+          <p>Comparative xenarthran genomics exploring elephant-scale skeletal architecture, massive curved digging claws, dense shaggy pelage, and herbivorous megafaunal physiology.</p>
+          <div class="sp-actions">
+            <button class="btn ghost sm" type="button" data-select-species="groundsloth">Inspect Showcase</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="parks">
+  <div class="wrap">
+    <p class="kicker">The Wildlife Parks Vision</p>
+    <h2>Ice Age wildlife parks in the U.S. and globally</h2>
+    <p class="intro">PleistoGen is built around a concrete long-term destination: establishing dedicated, biologically grounded wildlife parks where people can experience living Ice Age megafauna firsthand across the United States and around the world.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Species Reconstruction &amp; Validation</h3>
+        <p>Start with rigorous comparative genomics and functional validation of individual Pleistocene traits — coat biology, pigmentation, skeletal structure, and cold tolerance — in precision knock-in models.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Patented Platform &amp; Published Science</h3>
+        <p>Patent our genetic engineering process and trait discoveries first so we can publish our scientific findings openly in peer-reviewed literature while protecting the core commercial platform.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Living Ice Age Wildlife Parks</h3>
+        <p>Translate validated megafauna engineering into large-scale, carefully managed Pleistocene wildlife parks in the U.S. and globally — uniting biotechnology, conservation habitats, and public wonder.</p>
+      </div>
+    </div>
+
+    <div class="vision-banner">
+      <p class="principle">We are patenting our genetic engineering process so we can publish the science rigorously — while building the intellectual property and biological foundation for future Ice Age wildlife parks in the U.S. and globally.</p>
+      <a class="btn primary" href="#contact">Partner with PleistoGen</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pipeline">
+  <div class="wrap">
+    <p class="kicker">Science &amp; IP Pipeline</p>
+    <h2>From fossil genomes to living traits</h2>
+    <p class="intro">Every species program follows a disciplined four-stage technical pipeline designed to generate defensible intellectual property, verifiable biological data, and scalable genome-engineering protocols.</p>
+
+    <div class="cards four">
+      <div class="card">
+        <span class="num">Stage 01</span>
+        <h3>Ancient DNA &amp; Comparative Genomes</h3>
+        <p>Align high-coverage ancient Pleistocene datasets against living sister taxa across felids, ursids, cervids, and xenarthrans to isolate lineage-specific coding and regulatory differences.</p>
+      </div>
+      <div class="card">
+        <span class="num">Stage 02</span>
+        <h3>Candidate Trait Discovery</h3>
+        <p>Prioritize high-impact functional variants driving signature Pleistocene phenotypes — coat pigmentation (including <em>CORIN</em>), hair density, craniofacial structure, antlers, and limb mechanics.</p>
+      </div>
+      <div class="card">
+        <span class="num">Stage 03</span>
+        <h3>Precision CRISPR Knock-In Validation</h3>
+        <p>Test prioritized Pleistocene variants in precision CRISPR knock-in mouse models on defined genetic backgrounds, starting with coat and skeletal traits alongside specialized facilities.</p>
+      </div>
+      <div class="card">
+        <span class="num">Stage 04</span>
+        <h3>Patent Protection &amp; Publication</h3>
+        <p>File U.S. and international patent protection around validated methods and discoveries, then publish peer-reviewed results to establish scientific credibility as we scale toward wildlife parks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="milestones">
+  <div class="wrap">
+    <p class="kicker">Milestones</p>
+    <h2>Progress to date</h2>
+    <ol class="timeline">
+      <li>
+        <span class="status">Completed &amp; Ongoing</span>
+        <h3>Multi-Species Pleistocene Comparative Genomics Pipelines</h3>
+        <p>Built and expanded comparative genomics workflows across five flagship Ice Age megafauna lineages — <em>Smilodon fatalis</em>, <em>Panthera spelaea</em>, <em>Arctodus simus</em>, <em>Megaloceros giganteus</em>, and <em>Megatherium americanum</em>.</p>
+      </li>
+      <li>
+        <span class="status">Filed</span>
+        <h3>Two U.S. Provisional Patent Applications</h3>
+        <p>Filed two U.S. provisional patent applications covering key discoveries and methods from our comparative genomics work, enabling disciplined publication while protecting core IP.</p>
+      </li>
+      <li>
+        <span class="status">Active</span>
+        <h3>Precision CRISPR Knock-In Mouse Validation Design</h3>
+        <p>Designing precision single-nucleotide CRISPR knock-in mouse validation studies on defined genetic backgrounds with specialized genome-engineering facilities, starting with coat and skeletal traits.</p>
+      </li>
+      <li>
+        <span class="status">Live Flagship Program</span>
+        <h3>Project Sabretooth</h3>
+        <p>Launched our dedicated flagship felid initiative at <a href="https://projectsabretooth.com/" target="_blank" rel="noopener noreferrer">projectsabretooth.com</a>, anchoring PleistoGen's first wave of comparative genomics and functional validation work.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Founder &amp; Contact</p>
+      <h2>Build the Ice Age future with us</h2>
+      <p class="intro" style="margin-bottom:0">For genome-engineering partnerships, research collaborations, institutional investment, or inquiries about PleistoGen's species programs and wildlife park roadmap, reach out directly by email.</p>
+    </div>
+    <div class="contact-card">
+      <p class="name">William Hick</p>
+      <p class="role">Founder, PleistoGen</p>
+      <dl>
+        <dt>Company</dt><dd>PleistoGen (pleistogen.com)</dd>
+        <dt>Location</dt><dd>Scottsdale, Arizona</dd>
+        <dt>Flagship</dt><dd><a href="https://projectsabretooth.com/" target="_blank" rel="noopener noreferrer">projectsabretooth.com</a></dd>
+        <dt>Email</dt><dd><a href="mailto:wh229@nau.edu">wh229@nau.edu</a></dd>
+      </dl>
+      <div style="margin-top:24px"><a class="btn primary" href="mailto:wh229@nau.edu">Email William</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 PleistoGen &middot; Scottsdale, Arizona</span>
+    <span>Ice Age megafauna genomics &amp; future wildlife parks</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var SPECIES = {
+    smilodon: {
+      name: 'Smilodon',
+      sci: 'Smilodon fatalis',
+      era: 'Late Pleistocene · Americas',
+      focus: 'Flagship felid coat, cranial & musculoskeletal genomics',
+      skelWebp: 'assets/smilodon-skeleton.webp',
+      skelJpg: 'assets/smilodon-skeleton.jpg',
+      livWebp: 'assets/smilodon-living.webp',
+      livJpg: 'assets/smilodon-living.jpg',
+      skelAlt: 'Articulated Smilodon fatalis fossil skeleton in studio side profile',
+      livAlt: 'Living Smilodon fatalis reconstructed directly over its skeleton'
+    },
+    cavelion: {
+      name: 'Cave Lion',
+      sci: 'Panthera spelaea',
+      era: 'Late Pleistocene · Eurasian Steppe',
+      focus: 'Pale winter coat pigmentation (CORIN) & cold adaptation',
+      skelWebp: 'assets/cavelion-skeleton.webp',
+      skelJpg: 'assets/cavelion-skeleton.jpg',
+      livWebp: 'assets/cavelion-living.webp',
+      livJpg: 'assets/cavelion-living.jpg',
+      skelAlt: 'Articulated Panthera spelaea Steppe Cave Lion fossil skeleton',
+      livAlt: 'Living Panthera spelaea Steppe Cave Lion reconstructed over its skeleton'
+    },
+    shortfacedbear: {
+      name: 'Short-Faced Bear',
+      sci: 'Arctodus simus',
+      era: 'Pleistocene · North America',
+      focus: 'Long-limbed ursid skeletal scaling & craniofacial morphology',
+      skelWebp: 'assets/shortfacedbear-skeleton.webp',
+      skelJpg: 'assets/shortfacedbear-skeleton.jpg',
+      livWebp: 'assets/shortfacedbear-living.webp',
+      livJpg: 'assets/shortfacedbear-living.jpg',
+      skelAlt: 'Articulated Arctodus simus Giant Short-Faced Bear fossil skeleton',
+      livAlt: 'Living Arctodus simus Giant Short-Faced Bear reconstructed over its skeleton'
+    },
+    irishelk: {
+      name: 'Irish Elk',
+      sci: 'Megaloceros giganteus',
+      era: 'Pleistocene · Eurasia',
+      focus: 'Palmate antler morphogenesis & rapid seasonal bone regeneration',
+      skelWebp: 'assets/irishelk-skeleton.webp',
+      skelJpg: 'assets/irishelk-skeleton.jpg',
+      livWebp: 'assets/irishelk-living.webp',
+      livJpg: 'assets/irishelk-living.jpg',
+      skelAlt: 'Articulated Megaloceros giganteus Irish Elk fossil skeleton with wide palmate antlers',
+      livAlt: 'Living Megaloceros giganteus Irish Elk reconstructed over its skeleton'
+    },
+    groundsloth: {
+      name: 'Giant Ground Sloth',
+      sci: 'Megatherium americanum',
+      era: 'Pleistocene · South America',
+      focus: 'Megafaunal xenarthran skeletal architecture & dense pelage',
+      skelWebp: 'assets/groundsloth-skeleton.webp',
+      skelJpg: 'assets/groundsloth-skeleton.jpg',
+      livWebp: 'assets/groundsloth-living.webp',
+      livJpg: 'assets/groundsloth-living.jpg',
+      skelAlt: 'Articulated Megatherium americanum Giant Ground Sloth fossil skeleton',
+      livAlt: 'Living Megatherium americanum Giant Ground Sloth reconstructed over its skeleton'
+    }
+  };
+
+  var track = document.getElementById('reconstruct');
+  var visual = document.getElementById('visual');
+  var living = document.getElementById('living');
+  var scan = document.getElementById('scan');
+  var scrub = document.getElementById('scrub');
+  var caps = [].slice.call(document.querySelectorAll('.captions span'));
+  var tabs = [].slice.call(document.querySelectorAll('.sp-tab'));
+  var skelWebp = document.getElementById('skel-webp');
+  var skelJpg = document.getElementById('skel-jpg');
+  var livWebp = document.getElementById('liv-webp');
+  var livJpg = document.getElementById('liv-jpg');
+  var metaSci = document.getElementById('meta-sci');
+  var metaEra = document.getElementById('meta-era');
+  var metaFocus = document.getElementById('meta-focus');
+
+  var manual = null, current = 0, ticking = false, dragging = false;
+
+  function scrollProgress(){
+    var rect = track.getBoundingClientRect();
+    var dist = track.offsetHeight - window.innerHeight;
+    if(dist <= 0) return 0;
+    return Math.min(1, Math.max(0, -rect.top / dist));
+  }
+
+  function render(p){
+    current = Math.min(1, Math.max(0, p));
+    visual.style.setProperty('--p', current.toFixed(4));
+    living.style.setProperty('--p', current.toFixed(4));
+    scrub.style.setProperty('--p', current.toFixed(4));
+    scan.style.setProperty('--p', current.toFixed(4));
+    scan.classList.toggle('on', current > 0.005 && current < 0.995);
+    scrub.value = Math.round(current * 1000);
+    scrub.setAttribute('aria-valuetext', Math.round(current * 100) + '% reconstructed');
+    var s = current < 0.34 ? 0 : (current < 0.67 ? 1 : 2);
+    caps.forEach(function(c, i){ c.classList.toggle('active', i === s); });
+  }
+
+  function selectSpecies(key, scrollTop){
+    var sp = SPECIES[key];
+    if(!sp) return;
+    tabs.forEach(function(btn){
+      var on = btn.getAttribute('data-species') === key;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    visual.classList.add('switching');
+    window.setTimeout(function(){
+      skelWebp.setAttribute('srcset', sp.skelWebp);
+      skelJpg.setAttribute('src', sp.skelJpg);
+      skelJpg.setAttribute('alt', sp.skelAlt);
+      livWebp.setAttribute('srcset', sp.livWebp);
+      livJpg.setAttribute('src', sp.livJpg);
+      livJpg.setAttribute('alt', sp.livAlt);
+      metaSci.textContent = sp.sci;
+      metaEra.textContent = sp.era;
+      metaFocus.textContent = sp.focus;
+      visual.classList.remove('switching');
+    }, 110);
+    if(scrollTop){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      manual = 0.52;
+      render(manual);
+    }
+  }
+
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectSpecies(btn.getAttribute('data-species'), false);
+    });
+  });
+
+  [].slice.call(document.querySelectorAll('[data-select-species]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      selectSpecies(btn.getAttribute('data-select-species'), true);
+    });
+  });
+
+  function pointerToProgress(clientX){
+    var r = visual.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+  }
+
+  visual.addEventListener('pointerdown', function(e){
+    dragging = true;
+    if(visual.setPointerCapture) visual.setPointerCapture(e.pointerId);
+    manual = pointerToProgress(e.clientX);
+    render(manual);
+  });
+  visual.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    manual = pointerToProgress(e.clientX);
+    render(manual);
+  });
+  visual.addEventListener('pointerup', function(){ dragging = false; });
+  visual.addEventListener('pointercancel', function(){ dragging = false; });
+
+  function update(){
+    ticking = false;
+    render(manual !== null ? manual : scrollProgress());
+  }
+  function request(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', function(){ manual = null; request(); }, { passive: true });
+  window.addEventListener('resize', request);
+  scrub.addEventListener('input', function(){ manual = scrub.value / 1000; render(manual); });
+  render(scrollProgress());
+})();
+</script>
+</body>
+</html>
