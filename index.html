@@ -11,7 +11,7 @@
 <meta property="og:description" content="Bringing Ice Age megafauna back to life — comparative genomics, precision CRISPR validation, and future wildlife parks in the U.S. and globally.">
 <meta property="og:image" content="assets/smilodon-living.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090C'/%3E%3Cpath d='M10 5c0 7 12 7 12 11s-12 4-12 11M22 5c0 7-12 7-12 11s12 4 12 11' stroke='%23E3A94B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090C'/%3E%3Cg transform='translate(3.5 .5) scale(.78)'%3E%3Cpath d='M10 3.2c0 6.6 12 6.6 12 10.3S10 17.1 10 21.7' stroke='%23E3A94B' stroke-width='2.15' fill='none' stroke-linecap='round'/%3E%3Cpath d='M22 3.2c0 6.6-12 6.6-12 10.3S22 17.1 22 21.7' stroke='%23E3A94B' stroke-width='2.15' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12.5 7.8h7M11 13.5h10M12.5 19.55h7' stroke='%23E3A94B' stroke-width='1.4' stroke-linecap='round' opacity='.7'/%3E%3Cpath fill='%23E3A94B' d='M8.85 21.15c.15-.7.7-1.15 1.25-1.15.62 0 1.12.5 1.18 1.2.18 2.55-.02 5.2-.52 7.75-.62 3.15-1.65 5.95-3.1 8.5L7.25 38.2c-.62-2.5-.68-5.2-.22-7.85.46-2.9 1.2-5.75 1.82-9.2z'/%3E%3Cpath fill='%23E3A94B' d='M23.15 21.15c-.15-.7-.7-1.15-1.25-1.15-.62 0-1.12.5-1.18 1.2-.18 2.55.02 5.2.52 7.75.62 3.15 1.65 5.95 3.1 8.5L24.75 38.2c.62-2.5.68-5.2.22-7.85-.46-2.9-1.2-5.75-1.82-9.2z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ button{font-family:inherit;color:inherit}
 /* Navigation */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:15px 28px;background:linear-gradient(to bottom,rgba(7,9,12,.92),rgba(7,9,12,.55) 70%,rgba(7,9,12,0));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:.02em;text-decoration:none;font-size:15.5px;color:var(--text)}
-.brand svg{width:23px;height:23px;flex-shrink:0}
+.brand svg{width:26px;height:32px;flex-shrink:0}
 .nav nav{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--muted)}
 .nav nav a{text-decoration:none;transition:color .2s}
 .nav nav a:hover{color:var(--text)}
@@ -203,9 +203,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header class="nav">
   <a class="brand" href="#top">
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M10 4c0 8 12 8 12 12s-12 4-12 12M22 4c0 8-12 8-12 12s12 4 12 12" stroke="#E3A94B" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M12.5 9h7M11 16h10M12.5 23h7" stroke="#E3A94B" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    <svg viewBox="0 0 32 40" aria-hidden="true">
+      <path d="M10 3.2c0 6.6 12 6.6 12 10.3S10 17.1 10 21.7" stroke="#E3A94B" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M22 3.2c0 6.6-12 6.6-12 10.3S22 17.1 22 21.7" stroke="#E3A94B" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M12.5 7.8h7M11 13.5h10M12.5 19.55h7" stroke="#E3A94B" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+      <path fill="#E3A94B" d="M8.85 21.15c.15-.7.7-1.15 1.25-1.15.62 0 1.12.5 1.18 1.2.18 2.55-.02 5.2-.52 7.75-.62 3.15-1.65 5.95-3.1 8.5L7.25 38.2c-.62-2.5-.68-5.2-.22-7.85.46-2.9 1.2-5.75 1.82-9.2z"/>
+      <path fill="#E3A94B" d="M23.15 21.15c-.15-.7-.7-1.15-1.25-1.15-.62 0-1.12.5-1.18 1.2-.18 2.55.02 5.2.52 7.75.62 3.15 1.65 5.95 3.1 8.5L24.75 38.2c.62-2.5.68-5.2.22-7.85-.46-2.9-1.2-5.75-1.82-9.2z"/>
     </svg>
     PleistoGen
   </a>
@@ -239,18 +242,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="visual" id="visual" style="--p:0">
       <picture class="frame">
         <source id="skel-webp" srcset="assets/smilodon-skeleton.webp" type="image/webp">
-        <img id="skel-jpg" src="assets/smilodon-skeleton.jpg" alt="Articulated Smilodon fatalis fossil skeleton in studio side profile" width="1280" height="720" fetchpriority="high">
+        <img id="skel-jpg" src="assets/smilodon-skeleton.jpg" alt="Articulated Smilodon populator fossil skeleton in studio side profile" width="1280" height="720" fetchpriority="high">
       </picture>
       <picture class="frame living" id="living" style="--p:0">
         <source id="liv-webp" srcset="assets/smilodon-living.webp" type="image/webp">
-        <img id="liv-jpg" src="assets/smilodon-living.jpg" alt="Living Smilodon fatalis reconstructed directly over its skeleton" width="1280" height="720" fetchpriority="high">
+        <img id="liv-jpg" src="assets/smilodon-living.jpg" alt="Living Smilodon populator reconstructed directly over its skeleton" width="1280" height="720" fetchpriority="high">
       </picture>
       <div class="scan" id="scan" aria-hidden="true"></div>
     </div>
 
     <div class="controls">
       <div class="meta-bar" aria-live="polite">
-        <span class="sci" id="meta-sci">Smilodon fatalis</span>
+        <span class="sci" id="meta-sci">Smilodon populator</span>
         <span class="dot" aria-hidden="true"></span>
         <span class="era" id="meta-era">Late Pleistocene · Americas</span>
         <span class="dot" aria-hidden="true"></span>
@@ -283,13 +286,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="sp-thumb">
           <picture>
             <source srcset="assets/smilodon-living.webp" type="image/webp">
-            <img src="assets/smilodon-living.jpg" alt="Smilodon fatalis living reconstruction" width="1280" height="720" loading="lazy">
+            <img src="assets/smilodon-living.jpg" alt="Smilodon populator living reconstruction" width="1280" height="720" loading="lazy">
           </picture>
           <span class="sp-badge">Flagship Program</span>
         </div>
         <div class="sp-body">
           <h3>Project Sabretooth</h3>
-          <p class="sp-latin">Smilodon fatalis</p>
+          <p class="sp-latin">Smilodon populator</p>
           <p>Our lead big-cat program comparing ancient machairodont genomes against modern felids to characterize specialized dental architecture, forelimb musculoskeletal power, and Pleistocene coat traits.</p>
           <div class="sp-actions">
             <button class="btn ghost sm" type="button" data-select-species="smilodon">Inspect Showcase</button>
@@ -443,7 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li>
         <span class="status">Completed &amp; Ongoing</span>
         <h3>Multi-Species Pleistocene Comparative Genomics Pipelines</h3>
-        <p>Built and expanded comparative genomics workflows across five flagship Ice Age megafauna lineages — <em>Smilodon fatalis</em>, <em>Panthera spelaea</em>, <em>Arctodus simus</em>, <em>Megaloceros giganteus</em>, and <em>Megatherium americanum</em>.</p>
+        <p>Built and expanded comparative genomics workflows across five flagship Ice Age megafauna lineages — <em>Smilodon populator</em>, <em>Panthera spelaea</em>, <em>Arctodus simus</em>, <em>Megaloceros giganteus</em>, and <em>Megatherium americanum</em>.</p>
       </li>
       <li>
         <span class="status">Filed</span>
@@ -498,15 +501,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var SPECIES = {
     smilodon: {
       name: 'Smilodon',
-      sci: 'Smilodon fatalis',
+      sci: 'Smilodon populator',
       era: 'Late Pleistocene · Americas',
       focus: 'Flagship felid coat, cranial & musculoskeletal genomics',
       skelWebp: 'assets/smilodon-skeleton.webp',
       skelJpg: 'assets/smilodon-skeleton.jpg',
       livWebp: 'assets/smilodon-living.webp',
       livJpg: 'assets/smilodon-living.jpg',
-      skelAlt: 'Articulated Smilodon fatalis fossil skeleton in studio side profile',
-      livAlt: 'Living Smilodon fatalis reconstructed directly over its skeleton'
+      skelAlt: 'Articulated Smilodon populator fossil skeleton in studio side profile',
+      livAlt: 'Living Smilodon populator reconstructed directly over its skeleton'
     },
     cavelion: {
       name: 'Cave Lion',
@@ -574,12 +577,85 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var metaFocus = document.getElementById('meta-focus');
 
   var manual = null, current = 0, ticking = false, dragging = false;
+  var swapToken = 0, swapTimer = null, programmaticScroll = false, programmaticTimer = null, holdInspectSplit = false;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function scrollProgress(){
     var rect = track.getBoundingClientRect();
     var dist = track.offsetHeight - window.innerHeight;
     if(dist <= 0) return 0;
     return Math.min(1, Math.max(0, -rect.top / dist));
+  }
+
+  function refreshPictureSource(sourceEl, webpUrl){
+    var fresh = sourceEl.cloneNode(false);
+    fresh.id = sourceEl.id;
+    fresh.setAttribute('type', 'image/webp');
+    fresh.setAttribute('srcset', webpUrl);
+    sourceEl.parentNode.replaceChild(fresh, sourceEl);
+    return fresh;
+  }
+
+  function setImgSrc(img, src){
+    return new Promise(function(resolve){
+      var settled = false;
+      var done = function(){
+        if(settled) return;
+        settled = true;
+        img.removeEventListener('load', done);
+        img.removeEventListener('error', done);
+        resolve();
+      };
+      img.addEventListener('load', done);
+      img.addEventListener('error', done);
+      if(img.getAttribute('src') === src && img.complete && img.naturalWidth > 0){
+        done();
+        return;
+      }
+      img.setAttribute('src', src);
+      if(img.complete && img.naturalWidth > 0){
+        requestAnimationFrame(function(){ if(img.complete) done(); });
+      }
+    });
+  }
+
+  function applySpeciesImages(sp, token){
+    skelWebp = refreshPictureSource(skelWebp, sp.skelWebp);
+    livWebp = refreshPictureSource(livWebp, sp.livWebp);
+    skelJpg.setAttribute('alt', sp.skelAlt);
+    livJpg.setAttribute('alt', sp.livAlt);
+    metaSci.textContent = sp.sci;
+    metaEra.textContent = sp.era;
+    metaFocus.textContent = sp.focus;
+    return Promise.all([setImgSrc(skelJpg, sp.skelJpg), setImgSrc(livJpg, sp.livJpg)]).then(function(){
+      if(token !== swapToken) return;
+      visual.classList.remove('switching');
+    });
+  }
+
+  function releaseInspectSplit(){
+    programmaticScroll = false;
+    holdInspectSplit = true;
+    if(programmaticTimer){
+      window.clearTimeout(programmaticTimer);
+      programmaticTimer = null;
+    }
+    manual = 0.52;
+    render(manual);
+  }
+
+  function watchProgrammaticScroll(){
+    if(programmaticTimer) window.clearTimeout(programmaticTimer);
+    var started = Date.now();
+    function check(){
+      if(!programmaticScroll) return;
+      if(window.scrollY <= 1 || Date.now() - started > 1600){
+        releaseInspectSplit();
+        return;
+      }
+      programmaticTimer = window.setTimeout(check, 40);
+    }
+    programmaticTimer = window.setTimeout(check, 40);
   }
 
   function render(p){
@@ -603,23 +679,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    var token = ++swapToken;
     visual.classList.add('switching');
-    window.setTimeout(function(){
-      skelWebp.setAttribute('srcset', sp.skelWebp);
-      skelJpg.setAttribute('src', sp.skelJpg);
-      skelJpg.setAttribute('alt', sp.skelAlt);
-      livWebp.setAttribute('srcset', sp.livWebp);
-      livJpg.setAttribute('src', sp.livJpg);
-      livJpg.setAttribute('alt', sp.livAlt);
-      metaSci.textContent = sp.sci;
-      metaEra.textContent = sp.era;
-      metaFocus.textContent = sp.focus;
-      visual.classList.remove('switching');
+    if(swapTimer) window.clearTimeout(swapTimer);
+    swapTimer = window.setTimeout(function(){
+      if(token !== swapToken) return;
+      applySpeciesImages(sp, token);
     }, 110);
     if(scrollTop){
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      programmaticScroll = true;
+      holdInspectSplit = true;
       manual = 0.52;
       render(manual);
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      watchProgrammaticScroll();
     }
   }
 
@@ -642,6 +715,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   visual.addEventListener('pointerdown', function(e){
     dragging = true;
+    programmaticScroll = false;
+    holdInspectSplit = false;
     if(visual.setPointerCapture) visual.setPointerCapture(e.pointerId);
     manual = pointerToProgress(e.clientX);
     render(manual);
@@ -659,9 +734,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     render(manual !== null ? manual : scrollProgress());
   }
   function request(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', function(){ manual = null; request(); }, { passive: true });
+  window.addEventListener('scroll', function(){
+    if(programmaticScroll || (holdInspectSplit && window.scrollY <= 2)){
+      manual = 0.52;
+      request();
+      return;
+    }
+    holdInspectSplit = false;
+    manual = null;
+    request();
+  }, { passive: true });
+  window.addEventListener('scrollend', function(){
+    if(programmaticScroll && window.scrollY <= 2) releaseInspectSplit();
+  });
   window.addEventListener('resize', request);
-  scrub.addEventListener('input', function(){ manual = scrub.value / 1000; render(manual); });
+  scrub.addEventListener('input', function(){
+    programmaticScroll = false;
+    holdInspectSplit = false;
+    manual = scrub.value / 1000;
+    render(manual);
+  });
   render(scrollProgress());
 })();
 </script>
