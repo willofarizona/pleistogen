@@ -175,10 +175,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,72px);line-
 
 /* Editing process (three steps) */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps li{position:relative;padding:clamp(32px,3.4vw,52px) clamp(24px,2.8vw,44px) clamp(36px,3.8vw,56px) 0}
+.steps li{position:relative;padding:clamp(24px,2.6vw,38px) clamp(24px,2.8vw,44px) clamp(36px,3.8vw,56px) 0}
 .steps li+li{padding-left:clamp(24px,2.8vw,44px);border-left:1px solid var(--line)}
 .steps li::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;background:var(--ochre)}
 .steps li+li::before{left:clamp(24px,2.8vw,44px)}
+.step-visual{position:relative;margin:0 0 clamp(22px,2.2vw,30px);aspect-ratio:4/3;background:var(--bg);overflow:hidden}
+.step-visual picture,.step-visual img{display:block;width:100%;height:100%}
+.step-visual img{object-fit:cover;object-position:center}
 .step-no{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ochre);margin:0 0 clamp(22px,2.4vw,34px)}
 .step-no .arrow{margin-left:auto;color:var(--dim);font-size:14px;letter-spacing:0}
 .steps li:last-child .step-no .arrow{display:none}
@@ -557,18 +560,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     <ol class="steps">
       <li>
+        <figure class="step-visual">
+          <picture>
+            <source srcset="assets/process-mouse.webp?v=20261228" type="image/webp">
+            <img src="assets/process-mouse.jpg?v=20261228" alt="Agouti laboratory mouse standing in side profile on a dark studio background" width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <p class="step-no">Step 01 <span class="arrow" aria-hidden="true">&rarr;</span></p>
         <h3>Mouse Edits</h3>
         <p class="step-role">Mammalian proof-of-concept</p>
         <p>Target traits are edited first in precision CRISPR knock-in mice on defined genetic backgrounds &mdash; a fast, well-characterized mammalian model for confirming that each edit produces the intended trait.</p>
       </li>
       <li>
+        <figure class="step-visual">
+          <picture>
+            <source srcset="assets/process-cat.webp?v=20261228" type="image/webp">
+            <img src="assets/process-cat.jpg?v=20261228" alt="Domestic tabby cat standing in side profile on a dark studio background" width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <p class="step-no">Step 02 <span class="arrow" aria-hidden="true">&rarr;</span></p>
         <h3>Domestic Cat Edits</h3>
         <p class="step-role">Translation into a felid model</p>
         <p>Edits validated in mice are then carried into the domestic cat, translating each trait into a true felid and confirming it in the biology of a living cat.</p>
       </li>
       <li>
+        <figure class="step-visual">
+          <picture>
+            <source srcset="assets/process-cougar.webp?v=20261228" type="image/webp">
+            <img src="assets/process-cougar.jpg?v=20261228" alt="Cougar standing in side profile on a dark studio background" width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <p class="step-no">Step 03</p>
         <h3>Larger Cat Edits</h3>
         <p class="step-role">Scaling into large felids</p>
