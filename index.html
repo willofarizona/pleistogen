@@ -173,12 +173,15 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,72px);line-
 .statement .principle em{color:var(--ochre)}
 .statement .after{grid-column:2;margin-top:34px}
 
-/* Editing process (three steps) */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps li{position:relative;padding:clamp(24px,2.6vw,38px) clamp(24px,2.8vw,44px) clamp(36px,3.8vw,56px) 0}
+/* Editing process (five steps: 3 + 2) */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps li{position:relative;grid-column:span 2;padding:clamp(24px,2.6vw,38px) clamp(24px,2.8vw,44px) clamp(36px,3.8vw,56px) 0}
 .steps li+li{padding-left:clamp(24px,2.8vw,44px);border-left:1px solid var(--line)}
 .steps li::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;background:var(--ochre)}
 .steps li+li::before{left:clamp(24px,2.8vw,44px)}
+.steps li:nth-child(4){grid-column:2 / span 2;padding-left:0;border-left:0;border-top:1px solid var(--line)}
+.steps li:nth-child(4)::before{left:0}
+.steps li:nth-child(5){grid-column:4 / span 2;border-top:1px solid var(--line)}
 .step-visual{position:relative;margin:0 0 clamp(22px,2.2vw,30px);aspect-ratio:4/3;background:var(--bg);overflow:hidden}
 .step-visual picture,.step-visual img{display:block;width:100%;height:100%}
 .step-visual img{object-fit:cover;object-position:center}
@@ -273,9 +276,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (max-width:860px){
   .steps{grid-template-columns:1fr}
-  .steps li,.steps li+li{padding:32px 0 34px;border-left:0}
-  .steps li+li{border-top:1px solid var(--line)}
-  .steps li+li::before{left:0}
+  .steps li,.steps li+li,.steps li:nth-child(4),.steps li:nth-child(5){grid-column:auto;padding:32px 0 34px;border-left:0}
+  .steps li+li,.steps li:nth-child(4),.steps li:nth-child(5){border-top:1px solid var(--line)}
+  .steps li+li::before,.steps li:nth-child(4)::before{left:0}
   .steps .step-no .arrow{display:none}
   .steps p:not(.step-role){max-width:600px}
 }
@@ -553,8 +556,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="sec-head">
       <p class="kicker"><span class="idx">04</span> Our Editing Process</p>
       <div>
-        <h2>From mouse edits to <em>large cats</em></h2>
-        <p class="intro">Our genetic engineering process moves in three deliberate steps. We validate each target trait in mice first, translate the validated edits into the domestic cat, and then scale into larger cats such as the cougar or lion.</p>
+        <h2>From mouse edits to <em>Smilodon</em></h2>
+        <p class="intro">Our genetic engineering process moves in five deliberate steps. We validate each target trait in mice first, translate the validated edits into the domestic cat, and then scale into larger cats such as the cougar or lion. From there, further edits add elongated canines and an altered coat, then the full skeletal morphology of <em>Smilodon</em>.</p>
       </div>
     </div>
 
@@ -590,14 +593,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
             <img src="assets/process-cougar.jpg?v=20261228" alt="Cougar standing in side profile on a dark studio background" width="1152" height="864" loading="lazy" decoding="async">
           </picture>
         </figure>
-        <p class="step-no">Step 03</p>
+        <p class="step-no">Step 03 <span class="arrow" aria-hidden="true">&rarr;</span></p>
         <h3>Larger Cat Edits</h3>
         <p class="step-role">Scaling into large felids</p>
         <p>With the edits confirmed in the domestic cat, the process scales into larger cats such as the cougar or lion, bringing validated traits into large-felid species.</p>
       </li>
+      <li>
+        <figure class="step-visual">
+          <picture>
+            <source srcset="assets/process-engineered-cougar.webp?v=20261228b" type="image/webp">
+            <img src="assets/process-engineered-cougar.jpg?v=20261228b" alt="Cougar in right-facing side profile with elongated upper canine fangs and a deeper russet coat on a dark studio background" width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <p class="step-no">Step 04 <span class="arrow" aria-hidden="true">&rarr;</span></p>
+        <h3>Engineered Cougar</h3>
+        <p class="step-role">Fangs &amp; coat</p>
+        <p>The large-cat line is then edited further for elongated upper canines and a visibly different, Pleistocene-inspired coat &mdash; adding the fang and coat traits that distinguish the later form.</p>
+      </li>
+      <li>
+        <figure class="step-visual">
+          <picture>
+            <source srcset="assets/process-smilodon.webp?v=20261228b" type="image/webp">
+            <img src="assets/process-smilodon.jpg?v=20261228b" alt="Smilodon in right-facing side profile with saber canines, muscular build, and shortened tail on a dark studio background" width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <p class="step-no">Step 05</p>
+        <h3><em>Smilodon</em></h3>
+        <p class="step-role">Full skeletal morphology</p>
+        <p>Further edits bring the full skeletal morphology of our <em>Smilodon</em>: saber-tooth craniofacial proportions, a muscular build, and the shortened tail.</p>
+      </li>
     </ol>
 
-    <p class="step-flow" aria-hidden="true"><span>Mouse</span><span>Domestic cat</span><span>Cougar or lion</span></p>
+    <p class="step-flow" aria-hidden="true"><span>Mouse</span><span>Domestic cat</span><span>Cougar or lion</span><span>Engineered cougar</span><span>Smilodon</span></p>
   </div>
 </section>
 
