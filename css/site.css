@@ -320,9 +320,9 @@ h3 {
 }
 
 .hero-media img[src*="smilodon-living"] {
-  object-position: 92% 44%;
+  object-position: 90% 44%;
   transform: scale(1);
-  transform-origin: 92% 44%;
+  transform-origin: 90% 44%;
 }
 
 .hero-media img[src*="cavelion"],
@@ -600,9 +600,9 @@ h3 {
   }
 
   .hero-media img[src*="smilodon-living"] {
-    object-position: 100% 36%;
+    object-position: 93% 36%;
     transform: scale(1);
-    transform-origin: 100% 36%;
+    transform-origin: 93% 36%;
   }
 
   .panel-media img[src*="smilodon-living"],
