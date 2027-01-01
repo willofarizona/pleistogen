@@ -903,3 +903,5 @@ h3 {
   .chapter .chapter-media img[src*="process-cat"] { object-position: 94% 40%; transform-origin: 94% 40%; }
 }
 .chapter-copy .kicker, .hero .hero-copy .kicker { margin-bottom: 10px; }
+.chapter-copy .copy, .chapter-copy .latin, .trait-list, .trait-list li { color: #ffffff; opacity: 1; text-shadow: 0 1px 10px rgba(0,0,0,0.55); }
+.trait-list li::marker { color: #ffffff; }
