@@ -947,3 +947,6 @@ h3 {
 @media (max-width: 860px) {
   .chapter.roadmap-shot.rs-raise { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
+@media (max-width: 860px) {
+  .chapter.elk-low { min-height: 100svh; align-items: flex-end; padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+}
