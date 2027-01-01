@@ -879,3 +879,4 @@ h3 {
     transform-origin: 90% 40%;
   }
 }
+.hero .lede { color: #ffffff; opacity: 1; text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
