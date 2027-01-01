@@ -905,3 +905,21 @@ h3 {
 .chapter-copy .kicker, .hero .hero-copy .kicker { margin-bottom: 10px; }
 .chapter-copy .copy, .chapter-copy .latin, .trait-list, .trait-list li { color: #ffffff; opacity: 1; text-shadow: 0 1px 10px rgba(0,0,0,0.55); }
 .trait-list li::marker { color: #ffffff; }
+@media (max-width: 860px) {
+  .chapter:has(img[src*="process-"]) {
+    align-items: flex-end;
+    padding-top: calc(var(--nav-h, 64px) + 24px);
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  .chapter .chapter-media img[src*="process-"],
+  .chapter .chapter-media img[src*="lion"][src*="process-"],
+  .chapter .chapter-media img[src*="process-mouse"],
+  .chapter .chapter-media img[src*="process-cat"] {
+    object-position: 97% 22%;
+    transform-origin: 97% 22%;
+  }
+  .chapter .chapter-media img[src*="process-cat"] { object-position: 94% 22%; }
+  .chapter:has(img[src*="process-"])::after {
+    background: linear-gradient(to bottom, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0.3) 40%, rgba(5,5,5,0.8) 68%, rgba(5,5,5,0.92) 100%);
+  }
+}
