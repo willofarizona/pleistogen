@@ -881,3 +881,24 @@ h3 {
 }
 .hero .lede { color: #ffffff; opacity: 1; text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
 .hero .hero-copy .kicker { margin-bottom: 10px; }
+
+/* Roadmap animals: full-bleed background like the cave lion, face in view (overrides above) */
+@media (max-width: 860px) {
+  .chapter:has(img[src*="process-"]) {
+    min-height: 100svh;
+    align-items: center;
+    padding-bottom: clamp(160px, 24vh, 280px);
+  }
+  .chapter:has(img[src*="process-"])::after {
+    background: linear-gradient(to bottom, rgba(5,5,5,0.55), rgba(5,5,5,0.62) 48%, rgba(5,5,5,0.72));
+  }
+  .chapter .chapter-media img[src*="process-"],
+  .chapter .chapter-media img[src*="lion"][src*="process-"],
+  .chapter .chapter-media img[src*="process-mouse"] {
+    object-fit: cover;
+    object-position: 97% 40%;
+    transform: scale(1);
+    transform-origin: 97% 40%;
+  }
+  .chapter .chapter-media img[src*="process-cat"] { object-position: 94% 40%; transform-origin: 94% 40%; }
+}
