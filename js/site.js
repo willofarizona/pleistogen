@@ -58,6 +58,24 @@
     ticking = false;
     if (reduceMotion) return;
     var vh = window.innerHeight || 1;
+    if (document.body.classList.contains("inner")) {
+      var updates = [];
+      parallaxItems.forEach(function (el) {
+        var host = el.parentElement || el;
+        var rect = host.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= vh) return;
+        var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+        var shift = Math.max(-22, Math.min(22, progress * 16));
+        var transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
+        if (el.style.transform !== transform) {
+          updates.push({ el: el, transform: transform });
+        }
+      });
+      updates.forEach(function (update) {
+        update.el.style.transform = update.transform;
+      });
+      return;
+    }
     parallaxItems.forEach(function (el) {
       var host = el.parentElement || el;
       var rect = host.getBoundingClientRect();
