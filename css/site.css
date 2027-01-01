@@ -945,5 +945,5 @@ h3 {
   .chapter .chapter-media img[src*="ip-genome-screen"] { object-position: 55% 45%; transform: scale(1); transform-origin: 55% 45%; }
 }
 @media (max-width: 860px) {
-  .chapter.roadmap-shot.rs-raise { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .chapter.roadmap-shot.rs-raise { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
