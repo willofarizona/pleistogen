@@ -902,3 +902,4 @@ h3 {
   }
   .chapter .chapter-media img[src*="process-cat"] { object-position: 94% 40%; transform-origin: 94% 40%; }
 }
+.chapter-copy .kicker, .hero .hero-copy .kicker { margin-bottom: 10px; }
