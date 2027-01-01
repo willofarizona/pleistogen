@@ -1093,15 +1093,19 @@ body.inner .site-footer {
 @media (max-width: 860px) {
   body.inner .chapter.face-clear {
     align-items: flex-end;
-    padding-bottom: calc(140px + env(safe-area-inset-bottom));
+    padding-top: calc(var(--nav-h, 64px) + 12px);
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+  body.inner .chapter.face-clear .chapter-copy {
+    max-width: 100%;
   }
   body.inner .chapter.face-clear::after {
-    background: linear-gradient(to bottom, rgba(5,5,5,0.08) 0%, rgba(5,5,5,0.08) 48%, rgba(5,5,5,0.7) 70%, rgba(5,5,5,0.95) 100%);
+    background: linear-gradient(to bottom, rgba(5,5,5,0.05) 0%, rgba(5,5,5,0.05) 52%, rgba(5,5,5,0.78) 74%, rgba(5,5,5,0.96) 100%);
   }
   body.inner .chapter.face-clear .chapter-media img[src*="cat-profile"] {
     object-fit: cover;
-    object-position: 78% 8%;
-    transform: scale(1.12);
-    transform-origin: 78% 8%;
+    object-position: 82% 0%;
+    transform: scale(1.25);
+    transform-origin: 82% 0%;
   }
 }
