@@ -872,3 +872,10 @@ h3 {
     transform-origin: 50% 14%;
   }
 }
+@media (max-width: 860px) {
+  .chapter .chapter-media img[src*="cavelion-snow"] {
+    object-position: 90% 40%;
+    transform: scale(1);
+    transform-origin: 90% 40%;
+  }
+}
