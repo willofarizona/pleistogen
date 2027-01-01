@@ -54,25 +54,29 @@
   var parallaxItems = document.querySelectorAll(".hero-media, .panel-media, .chapter-media");
   var ticking = false;
 
+  var innerPage = document.body.classList.contains("inner");
+  var lastTransforms = [];
+
   function updateParallax() {
     ticking = false;
     if (reduceMotion) return;
     var vh = window.innerHeight || 1;
-    if (document.body.classList.contains("inner")) {
+    if (innerPage) {
       var updates = [];
-      parallaxItems.forEach(function (el) {
+      parallaxItems.forEach(function (el, index) {
         var host = el.parentElement || el;
         var rect = host.getBoundingClientRect();
         if (rect.bottom <= 0 || rect.top >= vh) return;
         var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
         var shift = Math.max(-22, Math.min(22, progress * 16));
         var transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
-        if (el.style.transform !== transform) {
-          updates.push({ el: el, transform: transform });
+        if (lastTransforms[index] !== transform) {
+          updates.push({ el: el, index: index, transform: transform });
         }
       });
       updates.forEach(function (update) {
         update.el.style.transform = update.transform;
+        lastTransforms[update.index] = update.transform;
       });
       return;
     }
