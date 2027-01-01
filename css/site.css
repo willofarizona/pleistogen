@@ -1020,29 +1020,6 @@ body.inner .site-footer {
     align-items: flex-end;
     padding-bottom: calc(56px + env(safe-area-inset-bottom));
   }
-  body.inner .hero-media img[src*="smilodon"],
-  body.inner .chapter-media img[src*="smilodon-grass"],
-  body.inner .chapter-media img[src*="shortfacedbear"],
-  body.inner .chapter-media img[src*="irishelk"],
-  body.inner .chapter-media img[src*="groundsloth"],
-  body.inner .chapter-media img[src*="woollyrhino"] {
-    object-fit: cover;
-    object-position: 85% 28%;
-    transform: scale(1);
-    transform-origin: 85% 28%;
-  }
-  body.inner .chapter-media img[src*="woollyrhino-living"] {
-    object-position: 82% 32%;
-    transform-origin: 82% 32%;
-  }
-  body.inner .chapter-media img[src*="smilodon-grass"] {
-    object-position: 72% 22%;
-    transform-origin: 72% 22%;
-  }
-  body.inner .chapter-media img[src*="smilodon-tibia"] {
-    object-position: 55% 35%;
-    transform-origin: 55% 35%;
-  }
 }
 @media (max-width: 860px) {
   body.inner .chapter {
@@ -1050,38 +1027,6 @@ body.inner .site-footer {
   }
   body.inner .chapter::after {
     background: linear-gradient(to bottom, rgba(5,5,5,0.15) 0%, rgba(5,5,5,0.12) 45%, rgba(5,5,5,0.72) 72%, rgba(5,5,5,0.95) 100%);
-  }
-  body.inner .hero-media img,
-  body.inner .chapter-media img {
-    object-fit: cover;
-    object-position: 80% 18%;
-    transform: scale(1.08);
-    transform-origin: 80% 18%;
-  }
-  body.inner .chapter-media img[src*="woollyrhino-living"] {
-    object-position: 86% 22%;
-    transform-origin: 86% 22%;
-  }
-  body.inner .chapter-media img[src*="smilodon-grass"] {
-    object-position: 68% 12%;
-    transform-origin: 68% 12%;
-  }
-  body.inner .chapter-media img[src*="shortfacedbear"] {
-    object-position: 88% 18%;
-    transform-origin: 88% 18%;
-  }
-  body.inner .chapter-media img[src*="irishelk"] {
-    object-position: 70% 20%;
-    transform-origin: 70% 20%;
-  }
-  body.inner .chapter-media img[src*="groundsloth"] {
-    object-position: 75% 18%;
-    transform-origin: 75% 18%;
-  }
-  body.inner .chapter-media img[src*="smilodon-tibia"] {
-    object-position: 55% 30%;
-    transform: scale(1.05);
-    transform-origin: 55% 30%;
   }
 }
 
@@ -1112,4 +1057,15 @@ body.inner .site-footer {
     transform: scale(1);
     transform-origin: 92% 30%;
   }
+}
+
+@media (max-width: 860px) {
+  body.inner .chapter-media img[src*="shortfacedbear-alive"] { object-fit: cover; object-position: 86% 30%; transform: scale(1); transform-origin: 86% 30%; }
+  body.inner .hero-media img[src*="process-mouse"] { object-fit: cover; object-position: 55% 40%; transform: scale(1); transform-origin: 55% 40%; }
+}
+@media (max-width: 860px) {
+  body.inner .chapter-media img[src*="park-wyoming"] { object-fit: cover; object-position: 62% 0%; transform: scale(1); transform-origin: 62% 0%; }
+}
+@media (max-width: 860px) {
+  body.inner .hero-media img[src*="process-mouse"] { object-fit: cover; object-position: 50% 0%; transform: scale(1); transform-origin: 50% 0%; }
 }
