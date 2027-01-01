@@ -953,3 +953,8 @@ h3 {
 @media (max-width: 860px) {
   .hero { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
 }
+@media (max-width: 860px) {
+  #contact { min-height: 100svh; align-items: flex-end; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  #contact::after { background: linear-gradient(to bottom, rgba(5,5,5,0.45) 0%, rgba(5,5,5,0.35) 35%, rgba(5,5,5,0.78) 70%, rgba(5,5,5,0.9) 100%); }
+  .site-footer { min-height: 0; padding-top: 28px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
