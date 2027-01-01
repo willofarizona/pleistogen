@@ -1045,3 +1045,47 @@ body.inner .site-footer {
     transform-origin: 55% 35%;
   }
 }
+@media (max-width: 860px) {
+  body.inner .chapter {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+  body.inner .chapter::after {
+    background: linear-gradient(to bottom, rgba(5,5,5,0.15) 0%, rgba(5,5,5,0.12) 45%, rgba(5,5,5,0.72) 72%, rgba(5,5,5,0.95) 100%);
+  }
+  body.inner .hero-media img,
+  body.inner .chapter-media img {
+    object-fit: cover;
+    object-position: 80% 18%;
+    transform: scale(1.08);
+    transform-origin: 80% 18%;
+  }
+  body.inner .chapter-media img[src*="woollyrhino-living"] {
+    object-position: 86% 22%;
+    transform-origin: 86% 22%;
+  }
+  body.inner .chapter-media img[src*="smilodon-grass"] {
+    object-position: 68% 12%;
+    transform-origin: 68% 12%;
+  }
+  body.inner .chapter-media img[src*="cavelion"] {
+    object-position: 78% 16%;
+    transform-origin: 78% 16%;
+  }
+  body.inner .chapter-media img[src*="shortfacedbear"] {
+    object-position: 88% 18%;
+    transform-origin: 88% 18%;
+  }
+  body.inner .chapter-media img[src*="irishelk"] {
+    object-position: 70% 20%;
+    transform-origin: 70% 20%;
+  }
+  body.inner .chapter-media img[src*="groundsloth"] {
+    object-position: 75% 18%;
+    transform-origin: 75% 18%;
+  }
+  body.inner .chapter-media img[src*="smilodon-tibia"] {
+    object-position: 55% 30%;
+    transform: scale(1.05);
+    transform-origin: 55% 30%;
+  }
+}
