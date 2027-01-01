@@ -983,3 +983,6 @@ body.inner .site-footer {
     transform-origin: 92% 30%;
   }
 }
+@media (max-width: 860px) {
+  body.inner .chapter-media img[src*="shortfacedbear-living"] { object-fit: cover; object-position: 72% 45%; transform: scale(1.04); transform-origin: 72% 45%; }
+}
