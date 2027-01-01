@@ -1022,7 +1022,6 @@ body.inner .site-footer {
   }
   body.inner .hero-media img[src*="smilodon"],
   body.inner .chapter-media img[src*="smilodon-grass"],
-  body.inner .chapter-media img[src*="cavelion"],
   body.inner .chapter-media img[src*="shortfacedbear"],
   body.inner .chapter-media img[src*="irishelk"],
   body.inner .chapter-media img[src*="groundsloth"],
@@ -1067,10 +1066,6 @@ body.inner .site-footer {
     object-position: 68% 12%;
     transform-origin: 68% 12%;
   }
-  body.inner .chapter-media img[src*="cavelion"] {
-    object-position: 78% 16%;
-    transform-origin: 78% 16%;
-  }
   body.inner .chapter-media img[src*="shortfacedbear"] {
     object-position: 88% 18%;
     transform-origin: 88% 18%;
@@ -1107,5 +1102,14 @@ body.inner .site-footer {
     object-position: 82% 0%;
     transform: scale(1.25);
     transform-origin: 82% 0%;
+  }
+}
+
+@media (max-width: 860px) {
+  body.inner .chapter-media img[src*="cavelion-snow"] {
+    object-fit: cover;
+    object-position: 92% 30%;
+    transform: scale(1);
+    transform-origin: 92% 30%;
   }
 }
