@@ -51,7 +51,7 @@
     });
   }
 
-  var parallaxItems = document.querySelectorAll(".hero-media, .panel-media");
+  var parallaxItems = document.querySelectorAll(".hero-media, .panel-media, .chapter-media");
   var ticking = false;
 
   function updateParallax() {
