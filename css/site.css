@@ -858,3 +858,17 @@ h3 {
   .chapter .chapter-media img[src*="process-mouse"] { transform-origin: 90% 14%; }
   .chapter .chapter-media img[src*="lion"][src*="process-"] { transform-origin: 92% 14%; }
 }
+@media (max-width: 860px) {
+  .chapter .chapter-media img[src*="lion"][src*="process-"] {
+    object-position: 20% 14%;
+    transform: scale(1.12);
+    transform-origin: 20% 14%;
+  }
+}
+@media (max-width: 860px) {
+  .chapter .chapter-media img[src*="lion"][src*="process-"] {
+    object-position: 50% 14%;
+    transform: scale(1.08);
+    transform-origin: 50% 14%;
+  }
+}
