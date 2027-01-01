@@ -951,5 +951,5 @@ h3 {
   .chapter.elk-low { min-height: 100svh; align-items: flex-end; padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 860px) {
-  .hero { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .hero { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
 }
