@@ -44,14 +44,14 @@
           }
         });
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.22, rootMargin: "0px 0px -12% 0px" }
     );
     reveals.forEach(function (el) {
       observer.observe(el);
     });
   }
 
-  var parallaxItems = document.querySelectorAll("[data-parallax]");
+  var parallaxItems = document.querySelectorAll(".hero-media, .panel-media");
   var ticking = false;
 
   function updateParallax() {
@@ -59,10 +59,11 @@
     if (reduceMotion) return;
     var vh = window.innerHeight || 1;
     parallaxItems.forEach(function (el) {
-      var rect = el.getBoundingClientRect();
+      var host = el.parentElement || el;
+      var rect = host.getBoundingClientRect();
       var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
-      var shift = Math.max(-18, Math.min(18, progress * -16));
-      el.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.04)";
+      var shift = Math.max(-22, Math.min(22, progress * 16));
+      el.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0)";
     });
   }
 
